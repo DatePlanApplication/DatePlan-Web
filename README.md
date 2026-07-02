@@ -23,7 +23,8 @@ A decisão foi **migrar para HTML + CSS + JS puro**, eliminando o loading comple
 
 ## ⚠️ Este projeto foi desenvolvido com auxílio de Inteligência Artificial.
 
-Entenda a abordagem e o processo de desenvolvimento: [link para o postPost](https://linkedin.com/in/mayckgomes)
+Entenda a abordagem e o processo de desenvolvimento: [link para o post](https://www.linkedin.com/posts/mayckgomes_ai-artificialintelligence-vibecoding-share-7478129317172985856-m8b2/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKA6lwB30NVwzp-2SuS745oAGgz9tmxXPQ)
+
 ---
 
 ## Objetivos do projeto
