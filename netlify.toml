@@ -14,6 +14,18 @@ to = "/terms-of-use.html"
 status = 200
 
 [[redirects]]
+from = "/bug-report-form"
+to = "https://forms.gle/c6KK8Nm7frBVpaoy6"
+status = 200
+
+[[redirects]]
+from = "/feedback-form"
+to = "https://forms.gle/zPijWQRJ7GiE4ySr9"
+status = 200
+
+
+
+[[redirects]]
 from = "/download"
 to = "https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan"
 status = 200

@@ -22,6 +22,8 @@ const translations = {
     "footer.faq":      "FAQ",
     "footer.privacy":  "Privacy Policy",
     "footer.terms":    "Terms of Use",
+    "footer.bug":      "Report Bug",
+    "footer.feedback": "Feedback",
   },
 
   pt: {
@@ -47,6 +49,8 @@ const translations = {
     "footer.faq":      "FAQ",
     "footer.privacy":  "Política de Privacidade",
     "footer.terms":    "Termos de Uso",
+    "footer.bug":      "Reportar Bug",
+    "footer.feedback": "Sugestões",
   }
 };
 
