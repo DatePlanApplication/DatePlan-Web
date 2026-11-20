@@ -17,7 +17,7 @@
 
     <!-- Privacidade -->
     <url>
-        <loc>https://dateplanapp.netlify.app/privacy-policy</loc>
+        <loc>https://dateplanapp.netlify.app/policy-privacy</loc>
         <priority>0.8</priority>
         <changefreq>never</changefreq>
     </url>

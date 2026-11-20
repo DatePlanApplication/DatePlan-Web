@@ -32,5 +32,5 @@ status = 200
 
 [[redirects]]
 from = "/about"
-to = "https://github.com/MayckGomes/DatePlan-Web"
+to = "https://github.com/DatePlanApplication/DatePlan-Web"
 status = 200

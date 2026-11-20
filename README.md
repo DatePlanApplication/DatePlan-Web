@@ -1,175 +1,180 @@
-# DatePlan Web 💻
+<p align="center">
+  <img src="banner.png" alt="DatePlan" width="640">
+</p>
 
-Landing page oficial do [DatePlan](https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan), app para casais planejarem, viverem e reviverem seus momentos juntos.
+<h1 align="center">DatePlan Web</h1>
 
----
+<p align="center">
+  <b>The official website of DatePlan, the app for couples.</b><br>
+  Static HTML, CSS and JavaScript. No framework, no build step, no loading screen.
+</p>
 
-## Por que este projeto foi criado?
+<p align="center">
+  <a href="https://dateplanapp.netlify.app"><img alt="Live site" src="https://img.shields.io/badge/site-dateplanapp.netlify.app-00C7B7?logo=netlify&logoColor=white"></a>
+  <img alt="Stack" src="https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JS-no%20build-E34F26?logo=html5&logoColor=white">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-PT%20%7C%20EN-blue">
+  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange"></a>
+</p>
 
-O DatePlan nasceu como um app Android para casais e, com o crescimento do projeto, surgiu a necessidade de uma presença na web — um endereço público onde qualquer pessoa pudesse descobrir o app, entender o que ele faz e ser direcionada para o Google Play.
-
-A primeira versão do site foi construída com **Kotlin Multiplatform (KMP) + Compose Multiplatform (CMP) compilado para WASM**. A escolha fazia sentido técnico no contexto do ecossistema KMP, mas trouxe um problema prático inaceitável para uma landing page: **um loading inicial obrigatório** enquanto o runtime WASM era baixado e inicializado pelo navegador, mesmo o conteúdo sendo completamente estático.
-
-Para uma landing page cujo único objetivo é converter visitantes em usuários do app, esse loading significa:
-
-- Primeira impressão ruim — o visitante vê um spinner antes de qualquer conteúdo
-- SEO comprometido — crawlers do Google e leitores de IA (ChatGPT, Perplexity, Gemini) não executam WASM
-- Bundle de MBs para um conteúdo que caberia em KBs
-- Complexidade desnecessária de build e deploy para algo que não precisa compartilhar lógica com o app
-
-A decisão foi **migrar para HTML + CSS + JS puro**, eliminando o loading completamente, com deploy direto no Netlify sem nenhuma etapa de build.
-
----
-
-## ⚠️ Este projeto foi desenvolvido com auxílio de Inteligência Artificial.
-
-Entenda a abordagem e o processo de desenvolvimento: [link para o post](https://www.linkedin.com/posts/mayckgomes_ai-artificialintelligence-vibecoding-share-7478129317172985856-m8b2/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEKA6lwB30NVwzp-2SuS745oAGgz9tmxXPQ)
+<p align="center">
+  <a href="https://dateplanapp.netlify.app">Website</a> ·
+  <a href="https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan">Google Play</a> ·
+  <a href="https://github.com/DatePlanApplication">Organization</a> ·
+  <a href="./README.pt-BR.md">Português</a>
+</p>
 
 ---
 
-## Objetivos do projeto
+The site presents [DatePlan](https://github.com/DatePlanApplication/DatePlan) to new visitors, sends them to Google Play
+and hosts the pages the app and the stores need: the **privacy policy**, the **terms of use** and the redirects for the
+feedback and bug-report forms.
 
-- **Zero loading** — o site renderiza instantaneamente, sem runtime, sem bundle pesado
-- **SEO e AEO** — indexável por Google e legível por modelos de IA via JSON-LD estruturado
-- **Internacionalização PT/EN** — detecção automática pelo idioma do navegador, preferência salva no `localStorage`
-- **Fácil manutenção** — features, vantagens e FAQ editáveis em um único arquivo (`content.js`), sem tocar em HTML ou CSS
-- **Identidade visual fiel ao app** — fonte Alexandria, vermelho `#FF0000`, fundo escuro no hero, tipografia e espaçamento alinhados com o design do DatePlan
+## Why a plain static site
 
----
+The first version was written with Kotlin Multiplatform and Compose Multiplatform compiled to WASM. That made sense inside
+the KMP ecosystem, but it forced a loading screen while the browser downloaded and started the WASM runtime, for content
+that is completely static. For a landing page whose only goal is to turn visitors into users, that meant:
 
-## Estrutura do projeto
+- a bad first impression, with a spinner before any content;
+- poor SEO, because crawlers and AI readers (ChatGPT, Perplexity, Gemini) do not run WASM;
+- megabytes of bundle for kilobytes of content;
+- build and deploy complexity for something that does not share logic with the app.
 
+The site was rewritten in **plain HTML, CSS and JavaScript** and deploys straight to Netlify with no build.
+
+## Features
+
+- **Zero loading:** renders instantly, no runtime and no heavy bundle.
+- **SEO and AEO:** indexable by Google and readable by AI models through structured data (JSON-LD).
+- **Portuguese and English:** detected from the browser, saved in `localStorage`, switchable in the header.
+- **Easy to edit:** features, advantages and FAQ live in a single file, [`content.js`](./content.js).
+- **Same identity as the app:** Alexandria font, red `#FF0000`, dark hero and matching spacing.
+- **Legal pages:** privacy policy and terms of use in both languages, with versioning.
+
+## Project structure
+
+```text
+.
+├── index.html               Page structure (not meant for content edits)
+├── styles.css               All CSS: tokens, layout, components, responsive
+├── content.js               EDITABLE CONTENT: features, advantages and FAQ (PT and EN)
+├── i18n.js                  Fixed texts in PT/EN and the language switch
+├── main.js                  Starfield, FAQ accordion, scroll reveal
+├── policy-privacy.html      Privacy policy (PT and EN)
+├── terms-of-use.html        Terms of use (PT and EN)
+├── netlify.toml             Pretty URLs and redirects
+├── sitemap.xml · robots.txt SEO
+├── app-ads.txt              AdMob authorization file
+├── google37d8…f923.html     Google Search Console verification
+├── banner.png               1200×630 image for Open Graph (WhatsApp, LinkedIn, X)
+├── app-screenshot.png       Screenshot shown in the phone mockup
+├── favicon.ico · apple-touch-icon.png
+└── docs/logo.png            Logo used by this README
 ```
-dateplan-web/
-│
-├── index.html          # Estrutura da página (não editar para conteúdo)
-├── styles.css          # Todo o CSS (tokens, layout, componentes, responsivo)
-│
-├── content.js          # CONTEÚDO EDITÁVEL — features, vantagens e FAQ
-├── i18n.js             # Traduções PT/EN e lógica de troca de idioma
-├── main.js             # Inicialização: starfield, FAQ accordion, scroll reveal
-│
-├── app-screenshot.png  # Screenshot do app exibida no mockup de celular
-├── favicon.ico         # Ícone do site
-├── apple-touch-icon.png# Ícone para iOS
-├── banner.png          # Imagem 1200×630 para Open Graph / WhatsApp
-│
-├── privacy-policy.html # Política de Privacidade
-└── terms-of-use.html   # Termos de Uso
+
+## Run locally
+
+There is nothing to install. Open `index.html` in a browser, or serve the folder to test the language detection and
+the pretty URLs:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000
 ```
 
----
+The pretty URLs (`/policy-privacy`, `/terms-of-use`) and the form redirects only work on Netlify, or with
+`npx netlify dev`.
 
-## Como editar o conteúdo
+## Editing the content
 
-Todo o conteúdo dinâmico da página fica em **`content.js`**. Não é necessário tocar em HTML ou CSS para adicionar, editar ou remover itens.
-
-### Adicionar uma feature
+Everything dynamic is in [`content.js`](./content.js). Edit **both** languages (`pt` and `en`) and keep the same order.
 
 ```js
-// Em siteContent.features.pt (e o equivalente em .en):
-{
-  icon: "🗓️",
-  title: "Novo título da feature",
-  desc: "Descrição da feature."
-},
+// Add a feature (siteContent.features.pt and the same item in .en)
+{ icon: "🗓️", title: "New feature", desc: "What it does." },
+
+// Add a FAQ entry (siteContent.faq.pt and .en)
+{ q: "Question?", a: "Answer." },
+
+// Highlight card (dark background)
+{ icon: "🔥", title: "Highlight", desc: "Text.", highlight: true },
 ```
 
-### Remover uma feature
+To remove an item, delete the whole object from `{` to `},` in both languages.
 
-Apague o objeto inteiro — do `{` até o `},` — no array correspondente. Faça o mesmo no array do outro idioma para manter a paridade.
+## Internationalization
 
-### Adicionar uma pergunta no FAQ
+[`i18n.js`](./i18n.js) holds the fixed texts (section titles, buttons, footer). The dynamic content comes from
+`content.js`, in one array per language.
 
-```js
-// Em siteContent.faq.pt (e o equivalente em .en):
-{
-  q: "Pergunta aqui?",
-  a: "Resposta aqui."
-},
-```
+1. Use the language saved in `localStorage`, if any.
+2. Otherwise read `navigator.language`: Portuguese browsers get **PT-BR**, everything else gets **EN**.
+3. Clicking PT or EN in the header saves the choice.
 
-### Card de vantagem em destaque (fundo escuro)
+The base HTML is in **Portuguese** (the main audience), so crawlers and AI models that do not run JavaScript read the
+right content. The switch to English happens in the browser after load.
 
-Defina `highlight: true` no objeto para que o card use o estilo escuro:
+## SEO and AI readability
 
-```js
-{
-  icon: "🔥",
-  title: "Destaque",
-  desc: "Este card terá fundo escuro.",
-  highlight: true
-}
-```
+`index.html` has three JSON-LD (Schema.org) blocks:
 
----
-
-## Internacionalização
-
-O arquivo `i18n.js` contém as traduções dos textos fixos da página (títulos de seção, botões, footer). O conteúdo dinâmico (features, vantagens, FAQ) é traduzido diretamente no `content.js` via arrays separados por idioma (`pt` e `en`).
-
-**Lógica de detecção:**
-
-1. Verifica se há uma preferência salva no `localStorage`
-2. Se não houver, detecta o idioma do navegador (`navigator.language`)
-3. Navegadores em português → PT-BR; demais → EN
-4. A preferência é salva ao clicar nos botões PT / EN no header
-
----
-
-## SEO e leitura por IA
-
-O `<head>` do `index.html` contém três blocos de **JSON-LD (Schema.org)**:
-
-| Tipo | Finalidade |
+| Type | Purpose |
 |---|---|
-| `SoftwareApplication` | Descreve o app para o Google (categoria, SO, features, preço) |
-| `FAQPage` | Faz as perguntas do FAQ aparecerem como rich snippets no Google e serem citadas por IAs |
-| `Organization` | Vincula o site à Play Store como fonte oficial |
+| `SoftwareApplication` | Describes the app to Google: category, operating system, features and price |
+| `FAQPage` | Lets the FAQ appear as rich results and be quoted by AI assistants |
+| `Organization` | Links the site to the Play Store as the official source |
 
-O HTML base está em **PT-BR** (idioma primário do público-alvo), garantindo que crawlers e modelos de IA que não executam JS leiam o conteúdo correto. A troca para EN acontece via JS após o carregamento.
-
----
+It also sets canonical and `hreflang` links, Open Graph and Twitter cards, a sitemap and `robots.txt`.
 
 ## Deploy (Netlify)
 
-O site não tem etapa de build — é HTML estático puro.
+There is no build step: Netlify publishes the repository root.
 
-**Deploy manual (arrastar e soltar):**
-1. Acesse [app.netlify.com](https://app.netlify.com)
-2. Arraste a pasta `dateplan-landing/` para a área de deploy
-3. Pronto
+1. In Netlify, choose **Add new site → Import an existing project** and connect this repository.
+2. Leave the build command empty and set the publish directory to `.`.
+3. Every push to the default branch is published automatically.
 
-**Via Git (recomendado):**
-1. Suba a pasta para um repositório GitHub
-2. Conecte o repositório no Netlify
-3. Build command: *(deixar vazio)*
-4. Publish directory: `.` (raiz do repositório)
+[`netlify.toml`](./netlify.toml) defines the URLs the app relies on, so **do not rename them**:
 
-**Arquivos que ainda precisam ser criados e adicionados à pasta:**
+| URL | Target |
+|---|---|
+| `/policy-privacy` | `policy-privacy.html` (opened from the app's profile screen) |
+| `/terms-of-use` | `terms-of-use.html` |
+| `/bug-report-form` · `/feedback-form` | Google Forms |
+| `/download` | Google Play listing |
+| `/about` | This repository |
 
-| Arquivo | Dimensões | Uso |
-|---|---|---|
-| `favicon.ico` | 32×32 | Ícone na aba do navegador |
-| `apple-touch-icon.png` | 180×180 | Ícone em iPhones (salvar na tela inicial) |
-| `banner.png` | 1200×630 | Preview no WhatsApp, Twitter e LinkedIn |
-
----
-
-## Tecnologias
+## Tech
 
 | | |
 |---|---|
-| HTML5 | Estrutura semântica |
-| CSS3 | Layout (Grid, Flexbox), animações, variáveis CSS |
-| JavaScript (ES6+) | i18n, renderização dinâmica, interações |
-| Google Fonts | Fonte Alexandria |
-| Netlify | Hospedagem |
-| Schema.org JSON-LD | SEO estruturado e leitura por IA |
+| HTML5 | Semantic structure |
+| CSS3 | Grid, Flexbox, animations and custom properties |
+| JavaScript (ES6+) | i18n, dynamic rendering and interactions |
+| Google Fonts | Alexandria |
+| Netlify | Hosting |
+| Schema.org JSON-LD | Structured data |
 
----
+## Built with AI assistance
 
-## Relacionado
+Part of this site was developed with the help of AI tools. The approach and the process are described in
+[this post](https://www.linkedin.com/posts/mayckgomes_ai-artificialintelligence-vibecoding-share-7478129317172985856-m8b2/).
 
-- **App Android:** [Google Play](https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan)
-- **Backend API:** `dateplan-api-v2` (Spring Boot + PostgreSQL, hospedado em OCI ARM)
+## Related projects
+
+- [**DatePlan**](https://github.com/DatePlanApplication/DatePlan): the mobile app (Kotlin Multiplatform)
+- [**DatePlan-API**](https://github.com/DatePlanApplication/DatePlan-API): the backend (Spring Boot, PostgreSQL, Redis)
+
+## Contributing
+
+Fixes and translations are welcome: open an issue or a pull request. For anything related to the privacy policy or
+the terms of use, open an issue first. Please do not include personal data.
+
+## License
+
+Source code is **source-available** under the [PolyForm Noncommercial License 1.0.0](./LICENSE): you can read, study,
+modify and use it for **noncommercial** purposes. Commercial use requires written permission from the author.
+The name "DatePlan", the logo, the images and the **privacy policy and terms of use** are not covered by this license;
+do not reuse them for another product.
+
+Created by [Mayck Gomes](https://github.com/MayckGomes).
