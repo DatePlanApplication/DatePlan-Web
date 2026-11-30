@@ -132,6 +132,10 @@ const siteContent = {
         a: "Com certeza. Seus momentos, memórias e planos são privados apenas para o casal. Não compartilhamos seus dados com terceiros e levamos sua privacidade muito a sério."
       },
       {
+        q: "O DatePlan é open source?",
+        a: "Sim! O código do app e da API está aberto no <a href=\"https://github.com/DatePlanApplication\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--red);font-weight:600\">GitHub</a>. Você pode ler, auditar e contribuir com o projeto."
+      },
+      {
         q: "O DatePlan está disponível no iOS?",
         a: "O DatePlan está disponível atualmente no Android via Google Play. Uma versão para iOS está a caminho — fique ligado!"
       },
@@ -152,6 +156,10 @@ const siteContent = {
       {
         q: "Is my data private and secure?",
         a: "Absolutely. Your moments, memories, and plans are private to your couple only. We don't share your data with third parties and take your privacy seriously."
+      },
+      {
+        q: "Is DatePlan open source?",
+        a: "Yes! The app and API code is open on <a href=\"https://github.com/DatePlanApplication\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--red);font-weight:600\">GitHub</a>. You can read, audit, and contribute to the project."
       },
       {
         q: "Is DatePlan available on iOS?",

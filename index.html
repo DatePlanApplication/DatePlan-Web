@@ -74,7 +74,9 @@
     "operatingSystem": "Android",
     "url": "https://dateplanapp.netlify.app/",
     "downloadUrl": "https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan",
-    "description": "DatePlan é um aplicativo para casais organizarem compromissos, datas especiais e memórias em um calendário compartilhado, com lembretes automáticos e privacidade total.",
+    "description": "DatePlan é um aplicativo open source para casais organizarem compromissos, datas especiais e memórias em um calendário compartilhado, com lembretes automáticos e privacidade total.",
+    "isAccessibleForFree": true,
+    "sameAs": ["https://github.com/DatePlanApplication/DatePlan"],
     "author": {
       "@type": "Person",
       "name": "Mayck Gomes"
@@ -118,6 +120,14 @@
       },
       {
         "@type": "Question",
+        "name": "O DatePlan é open source?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O código do app e da API do DatePlan está aberto no GitHub (github.com/DatePlanApplication), para que qualquer pessoa possa ler, auditar e contribuir."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "O DatePlan está disponível no iOS?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -145,7 +155,8 @@
     "url": "https://dateplanapp.netlify.app/",
     "logo": "https://dateplanapp.netlify.app/logo.png",
     "sameAs": [
-      "https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan"
+      "https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan",
+      "https://github.com/DatePlanApplication"
     ]
   }
   </script>
@@ -179,12 +190,20 @@
 
     <!-- Main content -->
     <div class="hero-content">
+      <a href="#opensource" class="oss-badge">
+        <span class="oss-dot"></span>
+        <span data-i18n="hero.oss.badge">Projeto open source</span>
+      </a>
       <h1 data-i18n="hero.headline">Não planejamos encontros.<br>Construímos <em>memórias.</em></h1>
       <p data-i18n="hero.sub">Planeje, viva e reviva os momentos que tornam seu relacionamento especial — tudo em um só lugar.</p>
       <div class="hero-btns">
         <a href="https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan" target="_blank" class="btn-primary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.99.19l13.18-11.93-2.79-2.79L3.18 23.76zm16.49-10.08L17 12l2.68-1.68L5.62.54C5.26.33 4.86.27 4.5.38l12.06 12.06 3.11 1.24zM.32 1.78C.12 2.07 0 2.44 0 2.87v18.26c0 .43.12.8.32 1.09l.09.09L11.16 11.5v-.26L.41 1.69.32 1.78zm20.35 9.09l-2.68 1.68 2.68 1.68 2.68-1.68-2.68-1.68z"/></svg>
           <span data-i18n="hero.cta">Baixar no Google Play</span>
+        </a>
+        <a href="https://github.com/DatePlanApplication" target="_blank" rel="noopener" class="btn-secondary btn-oss">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span data-i18n="hero.oss.cta">Open source no GitHub</span>
         </a>
         <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
           <span data-i18n="hero.learn">Saiba Mais</span>
@@ -233,6 +252,60 @@
   </section>
 
   <!-- ══════════════════════════════════════════════════════════
+       OPEN SOURCE
+  ══════════════════════════════════════════════════════════════ -->
+  <section id="opensource" class="noise">
+    <div class="container oss-container">
+      <span class="oss-eyebrow reveal" data-i18n="oss.eyebrow">Open source</span>
+      <h2 class="section-title reveal" data-i18n="oss.title">Um app para casais<br>com o código aberto.</h2>
+      <p class="oss-lead reveal" data-i18n="oss.lead">Seus momentos são íntimos, então você não precisa confiar apenas na nossa palavra. O DatePlan é construído em público: qualquer pessoa pode ler, auditar e acompanhar como o app e o servidor funcionam.</p>
+
+      <div class="oss-grid">
+        <a class="oss-card reveal" href="https://github.com/DatePlanApplication/DatePlan" target="_blank" rel="noopener">
+          <div class="oss-card-top">
+            <span class="oss-tag" data-i18n="oss.tag.open">Código aberto</span>
+            <span class="oss-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>DatePlan</h3>
+          <p data-i18n="oss.app.desc">O app Android, feito com Kotlin Multiplatform e Compose Multiplatform.</p>
+        </a>
+        <a class="oss-card reveal" href="https://github.com/DatePlanApplication/DatePlan-API" target="_blank" rel="noopener">
+          <div class="oss-card-top">
+            <span class="oss-tag" data-i18n="oss.tag.open">Código aberto</span>
+            <span class="oss-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>DatePlan-API</h3>
+          <p data-i18n="oss.api.desc">O servidor em Spring Boot, com PostgreSQL e Redis. Veja como seus dados são tratados.</p>
+        </a>
+        <a class="oss-card reveal" href="https://github.com/DatePlanApplication/DatePlan-Web" target="_blank" rel="noopener">
+          <div class="oss-card-top">
+            <span class="oss-tag oss-tag-muted" data-i18n="oss.tag.source">Código disponível</span>
+            <span class="oss-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>DatePlan-Web</h3>
+          <p data-i18n="oss.web.desc">Este site. Licença PolyForm Noncommercial: uso não comercial permitido.</p>
+        </a>
+      </div>
+
+      <ul class="oss-points reveal">
+        <li data-i18n="oss.point1">🔍 Transparência: confira o que o app faz com seus dados</li>
+        <li data-i18n="oss.point2">🤝 Contribua: issues, correções e traduções são bem-vindas</li>
+        <li data-i18n="oss.point3">🛠️ Aprenda: um projeto real em Kotlin Multiplatform e Spring Boot</li>
+      </ul>
+
+      <div class="oss-actions reveal">
+        <a href="https://github.com/DatePlanApplication" target="_blank" rel="noopener" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span data-i18n="oss.cta">Ver no GitHub</span>
+        </a>
+        <a href="https://github.com/DatePlanApplication/DatePlan-Web/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="btn-secondary">
+          <span data-i18n="oss.contribute">Como contribuir</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
        FAQ
        (conteúdo gerado dinamicamente via content.js — ver array
         "siteContent.faq" para adicionar/editar/remover)
@@ -263,11 +336,13 @@
       <nav class="footer-links">
         <a href="https://play.google.com/store/apps/details?id=mayckgomes.com.dateplan" target="_blank" data-i18n="footer.download">Baixar</a>
         <a href="#features" data-i18n="footer.features">Recursos</a>
+        <a href="#opensource" data-i18n="footer.oss">Open Source</a>
         <a href="#faq" data-i18n="footer.faq">FAQ</a>
         <a href="policy-privacy.html" data-i18n="footer.privacy">Política de Privacidade</a>
         <a href="terms-of-use.html" data-i18n="footer.terms">Termos de Uso</a>
         <a href="https://forms.gle/c6KK8Nm7frBVpaoy6" data-i18n="footer.bug">Reportar Bug</a>
         <a href="https://forms.gle/zPijWQRJ7GiE4ySr9" data-i18n="footer.feedback">Sujestões</a>
+        <a href="https://github.com/DatePlanApplication" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
       <p class="footer-copy" data-i18n="footer.copy">© 2025 DatePlan · Planejando momentos juntos 💕 · Feito com ❤️</p>
